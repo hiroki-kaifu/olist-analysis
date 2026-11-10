@@ -1,0 +1,27 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Raw data (download from Kaggle; CC BY-NC-SA license, large files)
+data/
+*.zip
+
+# DuckDB database files
+*.duckdb
+*.duckdb.wal
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment variables / credentials (e.g., for BigQuery later)
+.env
+*.json.key
