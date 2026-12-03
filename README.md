@@ -35,6 +35,8 @@ Methods are deliberately simple: SQL aggregation, comparisons at matched deliver
 
 DuckDB (SQL) · Python (pandas, matplotlib) · Jupyter
 
+AI assistance (Claude) was used for code review, debugging, and editing; the analysis questions, decisions, and conclusions are my own.
+
 ## Reproduce
 
 1. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle and place the CSV files in `data/raw/`.
