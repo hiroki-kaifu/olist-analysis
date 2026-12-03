@@ -1,39 +1,52 @@
-# Memo: Late Deliveries and Low Review Scores
+# Memo: What Drives Negative Reviews — Slow Delivery or Missed Delivery Dates?
 
-**To:** Operations Manager
-**From:** Hiroki Kaifu, Data Analysis
-**Re:** Whether to prioritize faster delivery (Plan A) or more conservative delivery estimates (Plan B)
+**To:** Operations leadership
+**From:** Hiroki Kaifu
 **Data:** Olist delivered orders with a review, 2016–2018 (n = 95,824)
+**Metric:** Low-score rate = share of orders with a 1–2 star review (currently 12.8%)
 
 ---
 
-## Recommendation
+## Summary
 
-**Consider prioritizing a targeted version of Plan A: reducing delays among the slowest deliveries, rather than speeding up all deliveries or extending estimated dates.**
-Our estimates suggest Plan B would reduce the low-score rate (share of 1–2 star reviews, currently 12.8%) by only about 0.4 percentage points (pp). Eliminating late deliveries could reduce it by up to about 3.4 pp.
+Missing the estimated delivery date appears to matter much more than delivery time itself. Extending estimated dates across the board is likely to help only a little, because estimates are already conservative. The data suggest focusing on **reducing late deliveries, starting with Rio de Janeiro (RJ)**, and **testing later estimates only in the Northeast states** where lateness is most common.
 
 ## Key findings
 
-1. **Lateness, more than delivery time itself, is associated with low scores.**
-   Among orders delivered in 8–16 days, late orders had a low-score rate of 37% versus 9% for on-time orders (+28 pp), with nearly identical average delivery times (12.4 vs. 11.3 days). Among on-time orders, a longer delivery time (about 5 to 22 days) was associated with only about +6 pp.
+1. **Lateness matters more than delivery time.**
+   Among orders delivered in 8–16 days, late orders had a low-score rate of 37% vs. 9% for on-time orders (+28 percentage points, pp), with nearly identical average delivery times. The pattern holds at every delivery time from 8 to 40 days (Figure 1). Among on-time orders, longer delivery is also associated with more low scores, but the effect is smaller.
 
-2. **Estimated dates are already conservative.**
-   The median order arrives 12 days before its estimated date. Only 6.7% of orders arrive late.
+2. **Estimates are already conservative, so extending them has limited room.**
+   The median order arrives 12 days before its estimated date, and only 6.7% of orders are late. Most late orders (71%) are 4+ days late. Pushing all estimates back by 3 days would reduce the low-score rate by an estimated **0.4–1.1 pp**.
 
-3. **Most late orders are too late for Plan B to help.**
-   71% of late orders arrived 4 or more days after the estimate; their low-score rate is 68–80%. Extending estimates by about 3 days would convert only the 29% of late orders that were 1–3 days late, which is roughly 410 fewer low scores (−0.4 pp).
+3. **Removing lateness has more potential.**
+   If late orders received scores like on-time orders, the low-score rate would fall by up to **3.5 pp**.
 
-4. **Late orders are concentrated among slow deliveries.**
-   92% of late orders took 17 or more days to arrive. This suggests the problem is concentrated in a subset of deliveries, not spread across all of them.
+4. **Lateness is concentrated by region, in two different ways.**
+
+   | Group | Late rate | Share of all late orders | Implication |
+   |---|---|---|---|
+   | SP and RJ | 4.4% and 11.9% | 51% | Most late orders by volume; RJ combines high volume with a high late rate |
+   | Northeast (AL, MA, SE, PI, CE) | 14–21% | 8% | Highest late rates, but few orders |
+
+## Recommendations
+
+1. **Prioritize reducing late deliveries in RJ.** It has about 12,000 orders and a late rate nearly three times that of SP, so improvements there would affect the largest number of late orders.
+2. **Consider testing later estimated dates only in the Northeast states.** Late rates there are highest, and limiting the change to a small share of orders keeps the risk to sales low.
+3. **Avoid extending estimates for all orders.** The expected benefit is small, and longer displayed estimates may discourage purchases.
 
 ## Limitations
 
-- **Association, not causation.** This is observational data. We cannot confirm that changing estimates or delivery speed would change reviews by the amounts above.
-- **Impact estimates are rough upper bounds.** They assume that orders converted to "on time" would receive scores similar to orders that are already on time (about 10–12% low-score rate).
-- **Purchase behavior is not measured.** Longer estimated dates may reduce conversion at checkout; this dataset cannot measure that cost.
-- **Comparisons for very slow deliveries are less clean.** In the 17+ day group, late orders took longer on average (36 vs. 22 days), so lateness and delivery time cannot be fully separated there.
+- **Association, not causation.** This is observational data; the estimates above assume that orders moved from "late" to "on time" would be rated like on-time orders.
+- **Effect on purchases is unknown.** This data cannot measure how longer estimated dates would affect conversion.
+- **Regional differences have many possible causes** (distance from sellers, product mix, carrier networks), which this analysis does not separate.
 
 ## Suggested next steps
 
-1. **Locate the slow tail.** Identify which regions, sellers, or product categories account for most deliveries that take 17+ days, to size and target Plan A.
-2. **Test before rolling out.** If Plan B is still of interest, a small A/B test of estimated dates could measure its effect on both reviews and conversion.
+- Identify which sellers, routes, or product categories account for most late deliveries in RJ.
+- Measure how distance between seller and customer relates to lateness.
+- Design a small A/B test of later estimates in one or two Northeast states, tracking both review scores and conversion.
+
+---
+
+*Figure 1:* `figures/fig1_low_score_rate_by_delivery_days.png` · *Analysis:* `notebooks/02_delivery_delay_vs_reviews.ipynb`
